@@ -1,0 +1,6 @@
+{
+  "name": "Cyclone Track",
+  "description": "Meteorological operations center interface for cyclone tracking, telemetry analysis, predictive modeling, and track verification.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

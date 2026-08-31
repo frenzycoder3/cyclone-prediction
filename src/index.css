@@ -1,0 +1,137 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-mono: 'JetBrains Mono', monospace;
+    --font-sans: 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #0a1420;
+    color: #e4e2e3;
+  }
+}
+
+.font-mono {
+  font-family: 'JetBrains Mono', monospace !important;
+}
+
+.font-sans {
+  font-family: 'Hanken Grotesk', sans-serif !important;
+}
+
+/* Technical Grid Overlay */
+.tech-grid {
+  background-image: 
+    linear-gradient(to right, rgba(68, 71, 76, 0.15) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(68, 71, 76, 0.15) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.tech-grid-dense {
+  background-image: 
+    linear-gradient(to right, rgba(68, 71, 76, 0.2) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(68, 71, 76, 0.2) 1px, transparent 1px);
+  background-size: 10px 10px;
+}
+
+/* Map Marker Pulsing Animation */
+.pulse-icon {
+  background-color: transparent;
+}
+
+.pulse-dot {
+  width: 12px;
+  height: 12px;
+  background-color: #00e5ff;
+  border-radius: 50%;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 12px #00e5ff, 0 0 24px rgba(0, 229, 255, 0.6);
+}
+
+.pulse-ring {
+  width: 28px;
+  height: 28px;
+  border: 2px solid #00e5ff;
+  border-radius: 50%;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  animation: pulse-ring-anim 2s infinite cubic-bezier(0.215, 0.61, 0.355, 1);
+}
+
+.pulse-ring-outer {
+  width: 48px;
+  height: 48px;
+  border: 1px dashed rgba(0, 229, 255, 0.5);
+  border-radius: 50%;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  animation: spin-slow 12s infinite linear;
+}
+
+@keyframes pulse-ring-anim {
+  0% { transform: translate(-50%, -50%) scale(0.4); opacity: 1; }
+  80% { transform: translate(-50%, -50%) scale(2.2); opacity: 0; }
+  100% { transform: translate(-50%, -50%) scale(2.2); opacity: 0; }
+}
+
+@keyframes spin-slow {
+  0% { transform: translate(-50%, -50%) rotate(0deg); }
+  100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* Leaflet Dark Filter Overrides */
+.dark-map-tiles .leaflet-tile {
+  filter: brightness(0.7) invert(100%) contrast(1.4) hue-rotate(200deg) saturate(0.3);
+}
+
+.dark-carto-tiles .leaflet-tile {
+  filter: brightness(0.85) contrast(1.15);
+}
+
+.leaflet-container {
+  background-color: #0a1420 !important;
+  font-family: 'JetBrains Mono', monospace !important;
+}
+
+.leaflet-control-zoom {
+  border: 1px solid #2a343f !important;
+  background: #121212 !important;
+}
+
+.leaflet-control-zoom a {
+  background-color: #121212 !important;
+  color: #bdc7d8 !important;
+  border-bottom: 1px solid #2a343f !important;
+}
+
+.leaflet-control-zoom a:hover {
+  background-color: #1f1f20 !important;
+  color: #00e5ff !important;
+}
+
+.leaflet-popup-content-wrapper {
+  background: #121212 !important;
+  color: #e4e2e3 !important;
+  border: 1px solid #2a343f !important;
+  border-radius: 0px !important;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.8) !important;
+}
+
+.leaflet-popup-tip {
+  background: #121212 !important;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: #0a1420; }
+::-webkit-scrollbar-thumb { background: #2a343f; }
+::-webkit-scrollbar-thumb:hover { background: #00e5ff; }
